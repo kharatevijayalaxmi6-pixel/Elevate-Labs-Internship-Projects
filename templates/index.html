@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>🎬 Movie Recommendation System</h1>
+    <p>Discover movies you will love!</p>
+
+    <form method="POST">
+        <input type="text"
+               name="movie"
+               list="movies-list"
+               value="{{ movie_name }}"
+               placeholder="Enter a movie name"
+               required>
+        <datalist id="movies-list">
+            {% for title in movie_titles %}
+                <option value="{{ title }}"></option>
+            {% endfor %}
+        </datalist>
+
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if searched %}
+        {% if recommendations %}
+            <h2>Recommended Movies:</h2>
+            {% for movie in recommendations %}
+                <p>{{ movie }}</p>
+            {% endfor %}
+        {% else %}
+            <p>Movie "{{ movie_name }}" not found. Please pick a title from the suggestions.</p>
+        {% endif %}
+    {% endif %}
+
+</body>
+</html>
